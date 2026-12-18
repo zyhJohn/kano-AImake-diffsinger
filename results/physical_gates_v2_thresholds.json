@@ -1,0 +1,45 @@
+{
+  "version": "human_calibrated_physical_gates_v2",
+  "description": "Human-calibrated 4D read-only physical hard gates for ultra-dry DiffSinger voicebank screening. Must be run on REAL STEREO single-step BS-RoFormer vocal slices (never duplicated mono [x, x]).",
+  "models": {
+    "vocal_separation": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+    "dereverb_meter_readonly": "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt",
+    "karaoke_meter_readonly": "mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt"
+  },
+  "gate_A_dereverb": {
+    "dereverb_wet_energy_pct_max": 1.02,
+    "dereverb_peak_500ms_pct_max": 8.0,
+    "dereverb_post_vowel_ratio_db_max": -27.5
+  },
+  "gate_B_karaoke_stereo": {
+    "karaoke_stereo_backing_energy_pct_max": 0.10,
+    "karaoke_stereo_peak_500ms_pct_max": 5.0,
+    "karaoke_mono_backing_energy_pct_max": 3.0,
+    "side_to_mid_db_max": -21.0
+  },
+  "gate_C_timbre": {
+    "timbre_mahalanobis_max": 4.80,
+    "abs_spec_tilt_z_max": 2.50,
+    "abs_spec_low_z_max": 3.00
+  },
+  "gate_D_waveform_boundary": {
+    "pause_snr_db_min": 33.0,
+    "drop150_med_db_min": 18.0,
+    "head_margin_db_min": 29.0,
+    "tail_margin_db_min": 29.0
+  },
+  "v1_initial_calibration_reference": {
+    "note": "Initial v1 blind-calibration thresholds before final 26-clip human ear tightening (caught 12/12 FAIL + 1/1 UNCERTAIN with 0 leaks).",
+    "dereverb_wet_energy_pct_max": 1.35,
+    "dereverb_peak_500ms_pct_max": 26.0,
+    "dereverb_post_vowel_ratio_db_max": -23.5,
+    "karaoke_stereo_backing_energy_pct_max": 1.50,
+    "karaoke_stereo_peak_500ms_pct_max": 10.0,
+    "side_to_mid_db_max": -19.5,
+    "timbre_mahalanobis_max": 6.20,
+    "pause_snr_db_min": 25.0,
+    "drop150_med_db_min": 16.0,
+    "head_margin_db_min": 25.0,
+    "tail_margin_db_min": 25.0
+  }
+}

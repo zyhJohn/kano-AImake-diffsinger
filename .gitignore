@@ -1,0 +1,52 @@
+# Default-deny: keep raw media, model weights, API keys, virtualenvs,
+# active training outputs, and local legacy/scratch directories out of Git.
+/*
+
+# Explicit public shareable allowlist
+!.gitignore
+!.env.example
+!README.md
+!AGENTS.md
+!wiki/
+!toolkit/
+!results/
+
+# Safety belt inside allowlisted trees (never allow secrets, caches, media, or weights)
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.mp4
+*.mkv
+*.webm
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.bin
+*.h5
+*.hdf5
+*.whl
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+*.key
+*.pem
+*cookie*
+*token*
+*secret*
+.DS_Store
+Thumbs.db

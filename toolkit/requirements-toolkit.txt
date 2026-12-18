@@ -1,0 +1,13 @@
+# Portable requirements for toolkit/ (tested on Python 3.12 + CUDA PyTorch)
+# Install PyTorch matching your CUDA driver first from https://pytorch.org/get-started/locally/
+# Example: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+numpy>=2.0.0
+scipy>=1.13.0
+soundfile>=0.12.1
+praat-parselmouth>=0.4.5
+PyYAML>=6.0.0
+tqdm>=4.66.0
+
+# Required for GPU vocal separation (separate_bs_roformer.py) and GPU Gates A/B (physical_gates_4d.py):
+audio-separator>=0.40.0

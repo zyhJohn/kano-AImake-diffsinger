@@ -1,0 +1,262 @@
+{
+  "milestone": "batch_12_clean_verified",
+  "date": "2026-12-18",
+  "note": "Sanitized aggregate statistics only. No raw audio, no private paths, and no copyrighted source files are included in this repository.",
+  "audio_spec": {
+    "sample_rate_hz": 44100,
+    "channels": 1,
+    "format": "PCM16 WAV",
+    "level_normalized": false,
+    "separation_architecture": "100% single-step BS-RoFormer (model_bs_roformer_ep_317_sdr_12.9755.ckpt); 0 HTDemucs; 0 destructive Karaoke/De-Reverb rewrites"
+  },
+  "provenance_sha256": "4cc5ca41e69268dd73b0febd0929f56d2fb6168254e90175bf6225afaad588e9",
+  "total_clips": 554,
+  "total_seconds": 6263.968,
+  "total_minutes": 104.399,
+  "train": {
+    "clips": 510,
+    "seconds": 5760.528,
+    "minutes": 96.009,
+    "rms_clip_median_dbfs": -25.891133112049026,
+    "below_c4_note_sec": 402.1,
+    "above_f5_note_sec": 19.67,
+    "ge_fsharp5_note_sec": 9.17,
+    "above_f5_praat_supported_sec": 13.45,
+    "phonemes_covered": 32,
+    "phonemes_total": 39,
+    "target_phones": {
+      "my": 1,
+      "v": 0,
+      "ny": 0,
+      "py": 0,
+      "by": 1,
+      "gy": 2,
+      "ry": 6,
+      "hy": 8,
+      "ty": 0,
+      "dy": 0
+    },
+    "min_agreement": 0.967049,
+    "recording_groups": 18,
+    "source_composition": "500 pure_live + 10 human-ear-approved ultra-dry YT solo covers (0 commercial/studio CD clips)",
+    "effective_note_span_praat_supported": [
+      "G3",
+      "A5"
+    ],
+    "effective_hz_span_praat_supported": [
+      195.998,
+      880.0
+    ],
+    "f0_p01_p99": [
+      {
+        "note": "A3",
+        "midi": 57.04,
+        "hz": 220.509
+      },
+      {
+        "note": "D#5",
+        "midi": 75.13,
+        "hz": 626.944
+      }
+    ],
+    "note_seq_zones": {
+      "below_C4": {
+        "seconds": 335.9,
+        "percent": 7.28038
+      },
+      "C4_to_below_G4": {
+        "seconds": 2236.37,
+        "percent": 48.47164
+      },
+      "G4_to_below_C5": {
+        "seconds": 1601.59,
+        "percent": 34.713261
+      },
+      "C5_through_F5": {
+        "seconds": 425.73,
+        "percent": 9.227378
+      },
+      "above_F5": {
+        "seconds": 14.18,
+        "percent": 0.307341
+      }
+    },
+    "absent_phonemes": [
+      "dy",
+      "gw",
+      "kw",
+      "ny",
+      "py",
+      "ty",
+      "v"
+    ],
+    "official_check_errors": 0,
+    "official_quality_tail_skips": 0,
+    "dual_export_byte_identical": true
+  },
+  "validation": {
+    "clips": 44,
+    "seconds": 503.44,
+    "minutes": 8.391,
+    "rms_clip_median_dbfs": -26.013983219381682,
+    "below_c4_note_sec": 20.14,
+    "above_f5_note_sec": 0,
+    "ge_fsharp5_note_sec": 0,
+    "phonemes_covered": 27,
+    "phonemes_total": 39,
+    "target_phones": {
+      "my": 0,
+      "v": 0,
+      "ny": 0,
+      "py": 0,
+      "by": 1,
+      "gy": 0,
+      "ry": 0,
+      "hy": 0,
+      "ty": 0,
+      "dy": 0
+    },
+    "min_agreement": 0.982737,
+    "frozen": true,
+    "recording_groups": 2,
+    "source_composition": "100% pure_live (2 dedicated live sessions, permanently frozen)",
+    "effective_note_span_praat_supported": [
+      "G#3",
+      "E5"
+    ],
+    "effective_hz_span_praat_supported": [
+      207.652,
+      659.255
+    ],
+    "f0_p01_p99": [
+      {
+        "note": "A3",
+        "midi": 57.41,
+        "hz": 225.272
+      },
+      {
+        "note": "D5",
+        "midi": 73.89,
+        "hz": 583.61
+      }
+    ],
+    "note_seq_zones": {
+      "below_C4": {
+        "seconds": 16.73,
+        "percent": 4.180828
+      },
+      "C4_to_below_G4": {
+        "seconds": 223.7,
+        "percent": 55.902639
+      },
+      "G4_to_below_C5": {
+        "seconds": 146.79,
+        "percent": 36.682827
+      },
+      "C5_through_F5": {
+        "seconds": 12.94,
+        "percent": 3.233707
+      },
+      "above_F5": {
+        "seconds": 0,
+        "percent": 0.0
+      }
+    },
+    "official_check_errors": 0,
+    "official_quality_tail_skips": 0,
+    "dual_export_byte_identical": true
+  },
+  "rms_domain_summary": {
+    "pure_live_train": {
+      "clips": 500,
+      "seconds": 5648.318,
+      "clip_median_dbfs": -25.95,
+      "clip_p10_p25_p50_p75_p90": [
+        -31.61,
+        -28.12,
+        -25.95,
+        -23.53,
+        -21.06
+      ],
+      "sample_weighted_rms_dbfs": -24.2,
+      "delta_vs_frozen_val_clip_median_db": 0.06
+    },
+    "pure_live_val": {
+      "clips": 44,
+      "seconds": 503.44,
+      "clip_median_dbfs": -26.01,
+      "clip_p10_p25_p50_p75_p90": [
+        -32.72,
+        -28.73,
+        -26.01,
+        -24.61,
+        -22.96
+      ],
+      "sample_weighted_rms_dbfs": -25.68,
+      "delta_vs_frozen_val_clip_median_db": 0.0
+    },
+    "yt_solo_cover_b12_approved_10": {
+      "clips": 10,
+      "seconds": 112.21,
+      "clip_median_dbfs": -19.45,
+      "clip_p10_p25_p50_p75_p90": [
+        -21.6,
+        -20.98,
+        -19.45,
+        -17.96,
+        -17.49
+      ],
+      "sample_weighted_rms_dbfs": -19.02,
+      "delta_vs_frozen_val_clip_median_db": 6.56
+    },
+    "train_all_510": {
+      "clips": 510,
+      "seconds": 5760.528,
+      "clip_median_dbfs": -25.89,
+      "clip_p10_p25_p50_p75_p90": [
+        -31.55,
+        -28.06,
+        -25.89,
+        -23.15,
+        -20.95
+      ],
+      "sample_weighted_rms_dbfs": -24.01,
+      "delta_vs_frozen_val_clip_median_db": 0.12
+    }
+  },
+  "rms_consistency": {
+    "validation_minus_train_clip_median_db": -0.123,
+    "validation_minus_train_sample_weighted_rms_db": -1.671
+  },
+  "integrity_checks": {
+    "duplicate_pcm_count": 0,
+    "overlap_count": 0,
+    "frozen_val_title_hits_in_train": 0,
+    "cross_split_7way_intersections_all_empty": true,
+    "purged_batch12_unqualified_count": 180,
+    "purged_residue_count": 0
+  },
+  "human_calibrated_physical_gates_v2": {
+    "version": "human_calibrated_physical_gates_v2",
+    "calibrated_from": "26 Batch 12 physical-rescreen survivors audited 100% by user ear (10 approved, 16 rejected; clean cut between #15 risk=0.883 and #16 risk=0.852)",
+    "dereverb_model": "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt (real stereo BS-RoFormer vocal slice)",
+    "karaoke_model": "mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt (real stereo BS-RoFormer vocal slice)",
+    "thresholds": {
+      "dereverb_wet_energy_pct_max": 1.02,
+      "dereverb_peak_500ms_pct_max": 8.0,
+      "dereverb_post_vowel_ratio_db_max": -27.5,
+      "karaoke_stereo_backing_energy_pct_max": 0.1,
+      "side_to_mid_db_max": -21.0,
+      "timbre_mahalanobis_max": 4.8,
+      "pause_snr_db_min": 33.0,
+      "drop150_med_db_min": 18.0,
+      "head_margin_db_min": 29.0,
+      "tail_margin_db_min": 29.0
+    }
+  },
+  "historical_api_cost_summary": {
+    "note": "Historical Gemini API calls were from earlier batches (M001-M122 and Batch 01-10). Batch 11, Batch 12 physical rescreen, and Batch 12 clean publish all incurred $0.00 external API cost.",
+    "historical_total_estimated_usd": "24.690684",
+    "batch_11_and_12_external_api_usd": 0.0
+  }
+}
