@@ -1,6 +1,6 @@
 # Current Milestone Snapshot — Batch 12 Clean Verified (1.6h Corpus)
 
-> **Status**: Verified & sealed dataset ready for DiffSinger training (`Batch 12 Clean Verified`, 2026-12-18).  
+> **Status**: Dataset sealed & **DiffSinger v1 Voicebank trained, verified, and exported to OpenUtau ONNX** (`Batch 12 Clean Verified` → `DiffSinger_ja_v1`, 2026-12-20).  
 > **Scope**: Sanitized aggregate metrics only (zero raw audio or copyrighted source files included in this repository). Machine-readable snapshot: [`results/batch_12_clean_milestone_summary.json`](../results/batch_12_clean_milestone_summary.json).
 
 ---
@@ -57,3 +57,17 @@
 | Early `M001–M122` (122 rounds) | Legacy Demucs + custom 10ms forensic veto + unsupervised loops | `6.87s` (`85` rounds of `0s`) | ~$11.14 | Never override official MakeDiffSinger with invented sub-frame vetoes; add a zero-progress circuit breaker. |
 | `Batch 01–10` | Single-step BS-RoFormer + official MakeDiffSinger GPU + Gemini cloud listening | `~90.4 min` | ~$13.55 | Switching to BS-RoFormer + official GPU pipeline raised yield by an order of magnitude. |
 | `Batch 11–12 Clean` | Pure-live consolidation + **4D Stereo Physical Hard Gates v2** + risk-sorted human ear spot-check | **Final `96.01 min` train + `8.39 min` val** | **`$0.00`** | Physical stereo gates + human spot-check beat paid cloud AI listening on studio reverb, harmonies, and hard cuts at zero API cost. |
+
+---
+
+## 5. DiffSinger v1 Training & OpenUtau ONNX Delivery
+
+| Component | Experiment | Selected Step | Measured Unseen-Val Metrics (44 Frozen Pure-Live Clips) |
+|---|---|---:|---|
+| **Acoustic** | `acoustic_v1` | **`50,000`** | Lowest MCD (`1.32698`), tied-lowest Mel-L1 (`0.85296`); Rectified Flow + Shallow Diffusion (`max_depth=0.6`) + LYNXNet2 (`69.1M`), exposed `GENC` (`[-5, +5]`) & `VELC` (`[0.5, 2.0]`) |
+| **Pitch + Variance** | `pitch_var_v1` | **`40,000`** | User-ear confirmed smoother glides + best across all 44 val clips: `pitch_acc(±50c)=76.83%`, `pitch_R2=0.9113`, `pitch_MAE=45.27c`, `pitch_RMSE=107.62c`, `voicing_corr=0.637` (`-0.03 dB` bias), `breath_corr=0.589`, `tension_R2=0.411` (`r=0.656`) |
+| **Duration** | `dur_v1` | **`25,000`** | `rhythm_corr=1.0000`, best `reg_MAE=15.25 ms` (~1.3 hop frames), best `raw_RMSE=23.57 ms`, `dur_type: rel` (Attention Relative Duration) |
+| **Vocoder** | `pc_nsf_hifigan_2025.02` | Official | 44.1 kHz, hop 512, 128-bin Slaney mel, `pitch_controllable=true`, bundled inside `dsvocoder/` |
+
+- **End-to-End Pure-ONNX Verification**: All 8 exported `.onnx` files (7 unique models across `dsdur/`, `dspitch/`, `dsvariance/`, `acoustic_v1.onnx`, `dsvocoder/`) passed end-to-end `onnxruntime` CPU inference from bare MIDI (`Val #1: 8.8s CPU / 10.86s audio`, `Val #4: 11.7s CPU / 13.04s audio`, `Mel-L1 vs GT = 1.3264`, `RMS = -27.78 dB`, `0` NaN/Inf/clipping).
+- **Key Lesson on Rectified Flow Checkpoint Selection**: Never pick checkpoints purely by Rectified Flow velocity MSE valley (`10k–15k`); both Acoustic (`50k` vs `10k`) and Pitch/Variance (`40k` vs `10k`) improved substantially on real synthesized validation metrics and human ear tests well past the velocity-MSE minimum.
